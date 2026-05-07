@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shree Mart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#ffecd2,#fcb69f,#a1c4fd,#c2e9fb);
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* LOADER */
+
+#loadingScreen{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ffecd2,#fcb69f,#a1c4fd,#c2e9fb);
+z-index:9999;
+transition:0.5s;
+}
+
+.loaderBox{
+text-align:center;
+animation:zoom 1s ease;
+}
+
+.loaderBox h1{
+font-size:30px;
+font-weight:700;
+color:#111;
+}
+
+.loaderBox p{
+margin-top:8px;
+font-size:14px;
+opacity:0.7;
+}
+
+@keyframes zoom{
+from{
+opacity:0;
+transform:scale(0.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* HEADER */
+
+.header{
+position:sticky;
+top:0;
+z-index:100;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:12px;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(10px);
+}
+
+.header img{
+width:45px;
+height:45px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid white;
+}
+
+.title{
+font-size:20px;
+font-weight:700;
+}
+
+/* PRODUCTS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:12px;
+padding:12px;
+padding-bottom:100px;
+}
+
+.card{
+background:white;
+border-radius:16px;
+padding:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-3px);
+}
+
+.card img{
+width:100%;
+height:140px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.card h3{
+margin-top:10px;
+font-size:17px;
+}
+
+.price{
+margin-top:5px;
+color:#16a34a;
+font-weight:700;
+}
+
+.btns{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:12px;
+}
+
+.btns button{
+width:34px;
+height:34px;
+border:none;
+border-radius:8px;
+background:#111;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+/* CART BAR */
+
+.cartbar{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#111;
+padding:12px 16px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+z-index:500;
+}
+
+.cartbar button{
+padding:10px 16px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+/* OVERLAY */
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.5);
+display:none;
+z-index:998;
+}
+
+/* CART */
+
+.cart{
+position:fixed;
+top:0;
+right:-100%;
+width:85%;
+max-width:360px;
+height:100%;
+background:white;
+z-index:999;
+padding:16px;
+transition:0.3s;
+overflow-y:auto;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+
+.btn{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:none;
+border-radius:10px;
+font-weight:600;
+cursor:pointer;
+}
+
+.clear{
+background:#ef4444;
+color:white;
+}
+
+.buy{
+background:#22c55e;
+color:white;
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.5);
+z-index:2000;
+padding:15px;
+}
+
+.box{
+width:100%;
+max-width:350px;
+background:white;
+padding:18px;
+border-radius:16px;
+}
+
+.box input,
+.box textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ddd;
+border-radius:10px;
+font-family:Poppins;
+}
+
+.box button{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.empty{
+padding:20px;
+text-align:center;
+opacity:0.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div id="loadingScreen">
+<div class="loaderBox">
+<h1>🛒 Shree Mart</h1>
+<p>Loading...</p>
+</div>
+</div>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<img src="C:\shree mart\shreemart\images\logo.png" alt="logo">
+
+<div class="title">
+🛒 Shree Mart
+</div>
+
+<img src="C:\shree mart\shreemart\images\logo.png" alt="logo">
+
+</div>
+
+<!-- PRODUCTS -->
+
+<div class="grid" id="products"></div>
+
+<!-- CART BAR -->
+
+<div class="cartbar">
+
+<div id="total">
+₹0
+</div>
+
+<button onclick="openCart()">
+🛒 Cart
+</button>
+
+</div>
+
+<!-- OVERLAY -->
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- CART -->
+
+<div class="cart" id="cart">
+
+<h2>🛒 Your Cart</h2>
+
+<div id="cartItems"></div>
+
+<button class="btn clear" onclick="clearCart()">
+Clear Cart
+</button>
+
+<button class="btn buy" onclick="openCheckout()">
+Buy Now
+</button>
+
+</div>
+
+<!-- CHECKOUT -->
+
+<div class="modal" id="modal">
+
+<div class="box">
+
+<h3>Delivery Details</h3>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<textarea id="address" rows="4" placeholder="Enter Address"></textarea>
+
+<button onclick="placeOrder()">
+Place Order
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const products = [
+
+{
+name:"Rice",
+price:300,
+img:"./images/rice.jpeg"
+},
+
+{
+name:"Milk",
+price:50,
+img:"./images/milk.png"
+},
+
+{
+name:"Soap",
+price:40,
+img:"./images/soap.webp"
+},
+
+{
+name:"Chips",
+price:20,
+img:"./images/chips.webp"
+},
+
+{
+name:"Oil",
+price:180,
+img:"./images/oil.jpg"
+}
+
+];
+
+let cart = {};
+
+const productsBox = document.getElementById("products");
+
+function renderProducts(){
+
+productsBox.innerHTML = "";
+
+products.forEach(product=>{
+
+const qty = cart[product.name]?.qty || 0;
+
+productsBox.innerHTML += `
+
+<div class="card">
+
+<img src="${product.img}" alt="${product.name}">
+
+<h3>${product.name}</h3>
+
+<div class="price">
+₹${product.price}
+</div>
+
+<div class="btns">
+
+<button onclick="changeQty('${product.name}',-1,${product.price})">
+-
+</button>
+
+<span>${qty}</span>
+
+<button onclick="changeQty('${product.name}',1,${product.price})">
++
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+updateTotal();
+
+}
+
+function changeQty(name,change,price){
+
+if(!cart[name]){
+cart[name] = {
+qty:0,
+price:price
+};
+}
+
+cart[name].qty += change;
+
+if(cart[name].qty <= 0){
+delete cart[name];
+}
+
+renderProducts();
+updateCart();
+
+}
+
+function updateTotal(){
+
+let total = 0;
+
+for(let item in cart){
+total += cart[item].qty * cart[item].price;
+}
+
+document.getElementById("total").innerText = "₹" + total;
+
+}
+
+function openCart(){
+
+document.getElementById("cart").style.right = "0";
+
+document.getElementById("overlay").style.display = "block";
+
+updateCart();
+
+}
+
+function closeCart(){
+
+document.getElementById("cart").style.right = "-100%";
+
+document.getElementById("overlay").style.display = "none";
+
+}
+
+function updateCart(){
+
+const box = document.getElementById("cartItems");
+
+box.innerHTML = "";
+
+if(Object.keys(cart).length === 0){
+
+box.innerHTML = `
+<div class="empty">
+Cart is Empty
+</div>
+`;
+
+return;
+
+}
+
+for(let item in cart){
+
+box.innerHTML += `
+
+<div class="cart-item">
+
+<div>
+${item} x${cart[item].qty}
+</div>
+
+<div>
+₹${cart[item].qty * cart[item].price}
+</div>
+
+</div>
+
+`;
+
+}
+
+}
+
+function clearCart(){
+
+cart = {};
+
+renderProducts();
+
+updateCart();
+
+}
+
+function openCheckout(){
+
+if(Object.keys(cart).length === 0){
+
+alert("Cart is empty");
+
+return;
+
+}
+
+document.getElementById("modal").style.display = "flex";
+
+}
+
+function placeOrder(){
+
+const name = document.getElementById("name").value.trim();
+
+const address = document.getElementById("address").value.trim();
+
+if(name === "" || address === ""){
+
+alert("Please fill all details");
+
+return;
+
+}
+
+let message = "🛒 SHREE MART ORDER\n\n";
+
+message += "Name: " + name + "\n";
+
+message += "Address: " + address + "\n\n";
+
+let total = 0;
+
+for(let item in cart){
+
+message += item + " x" + cart[item].qty;
+
+message += " = ₹" + (cart[item].qty * cart[item].price) + "\n";
+
+total += cart[item].qty * cart[item].price;
+
+}
+
+message += "\nTotal: ₹" + total;
+
+window.open(
+"https://wa.me/919334290624?text=" + encodeURIComponent(message),
+"_blank"
+);
+
+document.getElementById("modal").style.display = "none";
+
+}
+
+window.onload = ()=>{
+
+renderProducts();
+
+setTimeout(()=>{
+
+document.getElementById("loadingScreen").style.opacity = "0";
+
+setTimeout(()=>{
+document.getElementById("loadingScreen").style.display = "none";
+},500);
+
+},2000);
+
+};
+
+</script>
+
+</body>
+</html>
